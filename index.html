@@ -34,14 +34,13 @@
             <span class="status-dot"></span>
             Graduating Feb. 2027 · Open to AI Research &amp; Engineering Roles
           </div>
-          <h1>Gyungbo Kim <span style="font-size: 0.56em; font-weight: 500; color: var(--muted);">김경보</span></h1>
+          <h1>Gyungbo Kim <span class="name-ko">김경보</span></h1>
           <p class="hero-sub">M.S. Candidate in Artificial Intelligence, GIST (CILab) · Vision-Language-Action &amp; Agents</p>
           <p class="hero-bio">
-            I am an M.S. researcher at the <strong>Cognition &amp; Intelligence Lab (CILab)</strong>, Gwangju Institute of Science and Technology (GIST), advised by <strong>Prof. Kyung-Joong Kim</strong>. My research bridges <strong>Physical AI / Vision-Language-Action (VLA) models</strong> and <strong>autonomous decision-making agents</strong>—studying how demonstration sampling, tactile/memory representations, reinforcement learning, and risk-controlled commitment make embodied and agentic policies reliable under strict compute and data constraints.
+            I am an M.S. researcher at the <strong>Cognition &amp; Intelligence Lab (CILab)</strong>, Gwangju Institute of Science and Technology (GIST), advised by <strong>Prof. Kyung-Joong Kim</strong>. My research bridges <strong>Physical AI / Vision-Language-Action (VLA) models</strong> and <strong>autonomous decision-making agents</strong>—studying how demonstration sampling, tactile/memory representations, reinforcement learning, and risk-controlled commitment make embodied and agentic policies reliable under practical compute and data constraints.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="assets/cv/Gyungbo_Kim_CV_EN.pdf" target="_blank" rel="noopener">📄 Download CV (PDF)</a>
-            <a class="btn" href="pre-close-vla/index.html">🤖 M.S. Thesis Showcase</a>
             <a class="btn" href="mailto:kgb000904@gm.gist.ac.kr">✉️ Email</a>
             <a class="btn" href="https://github.com/maearil" target="_blank" rel="noopener">💻 GitHub</a>
             <a class="btn" href="https://kr.linkedin.com/in/gyungbo-kim-8a101b228" target="_blank" rel="noopener">in LinkedIn</a>
@@ -53,9 +52,9 @@
 
         <div class="avatar-wrap">
           <div class="avatar-frame">
-            <!-- Place assets/profile.jpg to automatically display your photo -->
-            <img src="assets/profile.jpg" alt="Gyungbo Kim portrait" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="avatar-fallback" style="display:none;">
+            <!-- To display a photo, place assets/profile.jpg and replace this fallback block with:
+                 <img src="assets/profile.jpg" alt="Gyungbo Kim portrait" /> -->
+            <div class="avatar-fallback">
               <div class="initials">GK</div>
               <div class="sub">GIST · CILab</div>
             </div>
@@ -76,8 +75,8 @@
         <div class="metric-label"><strong>NeurIPS PokeAgent Challenge</strong><br />Gen 1 OU Battling Track</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">+26.3%p</div>
-        <div class="metric-label"><strong>Pre-Close VLA Sampling</strong><br />Zero rollouts · 4 VLA models</div>
+        <div class="metric-val">ICML · NeurIPS</div>
+        <div class="metric-label"><strong>ICML '26 WS 1st Author</strong><br />NeurIPS '26 E&amp;D Co-author</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">NRF &amp; MIT</div>
@@ -94,7 +93,7 @@
         <li class="news-item">
           <span class="news-date">2026.12</span>
           <span class="badge badge-navy">M.S. Thesis</span>
-          <span>Successfully defended my M.S. thesis on <em>Demonstration Resampling for Vision-Language-Action Models</em> at GIST (Committee: Profs. Kyung-Joong Kim, Sundong Kim, Kyoobin Lee).</span>
+          <span>Defended my M.S. thesis on <em>Demonstration Resampling for Vision-Language-Action Models</em> at GIST (<a href="pre-close-vla/index.html">overview</a>).</span>
         </li>
         <li class="news-item">
           <span class="news-date">2026.12</span>
@@ -137,7 +136,7 @@
     <!-- Publications -->
     <section id="publications">
       <div class="section-head">
-        <h2>Selected Publications &amp; Thesis</h2>
+        <h2>Selected Publications &amp; Research</h2>
         <div class="filter-row" role="group" aria-label="Filter publications">
           <button class="filter-btn active" type="button" data-filter="all">All (4)</button>
           <button class="filter-btn" type="button" data-filter="robotics">Robotics &amp; VLA (2)</button>
@@ -146,23 +145,23 @@
       </div>
 
       <div class="pub-list">
-        <!-- 1. M.S. Thesis -->
+        <!-- 1. M.S. Thesis (Minimal Public Overview) -->
         <article class="pub-card" data-category="robotics">
           <div class="pub-thumb">
-            <img src="assets/figures/teaser_fig1.png" alt="Pre-Close Sampling teaser figure" />
+            <img src="assets/figures/teaser_fig1.png" alt="Demonstration Resampling for VLA Models overview" />
           </div>
           <div>
             <div class="pub-venue">
               <span class="badge badge-navy">M.S. Thesis · GIST 2026</span>
-              <span>Defended Dec. 16, 2026</span>
+              <span>Defended Dec. 2026 · Overview Only</span>
             </div>
             <h3 class="pub-title">Demonstration Resampling for Vision-Language-Action Models: Learning New Instructions in Familiar Scenes</h3>
             <p class="pub-authors"><strong>Gyungbo Kim</strong> (Advisor: Prof. Kyung-Joong Kim)</p>
             <p class="pub-desc">
-              Resolves habitual execution in familiar scenes purely by factorizing demonstration sampling—with <strong>zero extra data, loss changes, or inference overhead</strong>. Lifts LangGap-45 from 49.0% to <strong>75.3%</strong> standalone (<strong>83.3%</strong> combined), transfers zero-shot to LIBERO-CF Spatial (+17.9%p), generalizes across 4 VLA architectures (π<sub>0.5</sub>, π<sub>0</sub>, SmolVLA, OpenVLA-OFT), and characterizes the spatial boundary of resampling.
+              Investigates habitual execution when fine-tuned VLA policies receive changed instructions in familiar scenes, and studies factorized demonstration resampling—requiring <strong>no extra demonstrations, auxiliary modules, loss changes, or inference overhead</strong>—across four VLA architectures (π<sub>0.5</sub>, π<sub>0</sub>, SmolVLA, OpenVLA-OFT) along with spatial scope diagnostics.
             </p>
             <div class="pub-actions">
-              <a class="chip-btn highlight" href="pre-close-vla/index.html">🌐 Project Page</a>
+              <a class="chip-btn highlight" href="pre-close-vla/index.html">🌐 Thesis Overview</a>
               <button class="chip-btn" type="button" data-bib-target="bib-thesis">BibTeX</button>
             </div>
             <div id="bib-thesis" class="bibtex-box">
@@ -177,10 +176,10 @@
           </div>
         </article>
 
-        <!-- 2. ICML 2026 Workshop -->
+        <!-- 2. ICML 2026 Workshop (1st Author) -->
         <article class="pub-card" data-category="agents">
           <div class="pub-thumb">
-            <div class="pub-thumb-svg">
+            <div class="pub-thumb-svg thumb-agents">
               <div class="kicker">ICML 2026 Workshop · AgenticUQ</div>
               <div class="big">Risk-Controlled Commitment</div>
               <div class="mini">Commit · Abstain · Extra Compute<br />Wrong-Commit &lt; 5% via UCB Gate</div>
@@ -197,7 +196,7 @@
               Studies <em>commitment uncertainty</em> before an LLM agent acts on clear, ambiguous, conflicting, or invalid instructions across Gemma, Qwen, and Llama. Introduces a finite-grid calibration screening gate using binomial upper confidence bounds to cap wrong-commit rates below 5% while quantifying coverage–risk–token-cost trade-offs.
             </p>
             <div class="pub-actions">
-              <a class="chip-btn" href="https://openreview.net/profile?id=~Gyungbo_Kim1" target="_blank" rel="noopener">📄 OpenReview</a>
+              <a class="chip-btn highlight" href="https://openreview.net/profile?id=~Gyungbo_Kim1" target="_blank" rel="noopener">📄 OpenReview</a>
               <button class="chip-btn" type="button" data-bib-target="bib-icml">BibTeX</button>
             </div>
             <div id="bib-icml" class="bibtex-box">
@@ -215,7 +214,7 @@
         <!-- 3. NeurIPS 2026 PokeAgent -->
         <article class="pub-card" data-category="agents">
           <div class="pub-thumb">
-            <div class="pub-thumb-svg">
+            <div class="pub-thumb-svg thumb-rl">
               <div class="kicker">NeurIPS 2026 · E&amp;D Track</div>
               <div class="big">The PokeAgent Challenge</div>
               <div class="mini">Competitive RL · Self-Play<br />Long-Context Decision Making</div>
@@ -232,7 +231,7 @@
               Large-scale benchmark evaluating competitive opponent modeling under partial observability and multi-thousand-step planning. Co-authored as a Top-2 finalist (Team <em>4thLesson</em>, Gen 1 OU Battling Track), contrasting self-play RL and search agents against generalist LLMs.
             </p>
             <div class="pub-actions">
-              <a class="chip-btn" href="https://arxiv.org/abs/2603.15563" target="_blank" rel="noopener">📄 arXiv:2603.15563</a>
+              <a class="chip-btn highlight" href="https://arxiv.org/abs/2603.15563" target="_blank" rel="noopener">📄 arXiv:2603.15563</a>
               <a class="chip-btn" href="https://pokeagentchallenge.com" target="_blank" rel="noopener">🌐 Benchmark</a>
               <button class="chip-btn" type="button" data-bib-target="bib-poke">BibTeX</button>
             </div>
@@ -252,10 +251,10 @@
         <!-- 4. Humanoid Visual-Tactile-Action Dataset -->
         <article class="pub-card" data-category="robotics">
           <div class="pub-thumb">
-            <div class="pub-thumb-svg">
+            <div class="pub-thumb-svg thumb-robotics">
               <div class="kicker">arXiv:2510.25725 · cs.RO</div>
               <div class="big">Humanoid Visual-Tactile-Action</div>
-              <div class="mini">101.9K Frames · 2,000+ Tactile Units<br />Deformable Soft Manipulation</div>
+              <div class="mini">101.9K Frames · 2,000+ Tactile Units<br />Unitree G1 + Inspire Hands</div>
             </div>
           </div>
           <div>
@@ -266,10 +265,11 @@
             <h3 class="pub-title">A Humanoid Visual-Tactile-Action Dataset for Contact-Rich Manipulation</h3>
             <p class="pub-authors">Eunju Kwon, Seungwon Oh, In-Chang Baek, Yucheon Park, <strong>Gyungbo Kim</strong>, JaeYoung Moon, Yunho Choi, Kyung-Joong Kim</p>
             <p class="pub-desc">
-              Multimodal teleoperation dataset (~101.9K frames) captured on a dexterous-hand humanoid equipped with 2,000+ piezo-resistive tactile sensors, egocentric &amp; external RGB cameras, and joint proprioception for pressure-conditioned manipulation of deformable soft objects (towels, sponges).
+              Multimodal teleoperation dataset (~101.9K frames) captured on a Unitree G1 humanoid equipped with dexterous Inspire Hands (2,000+ piezo-resistive tactile sensors), egocentric &amp; external RGB cameras, and joint proprioception for pressure-conditioned manipulation of deformable soft objects (towels, sponges).
             </p>
             <div class="pub-actions">
-              <a class="chip-btn" href="https://arxiv.org/abs/2510.25725" target="_blank" rel="noopener">📄 arXiv:2510.25725</a>
+              <a class="chip-btn highlight" href="https://arxiv.org/abs/2510.25725" target="_blank" rel="noopener">📄 arXiv:2510.25725</a>
+              <a class="chip-btn" href="https://github.com/maearil/unitree_IL_lerobot" target="_blank" rel="noopener">💻 G1 LeRobot Fork</a>
               <button class="chip-btn" type="button" data-bib-target="bib-tactile">BibTeX</button>
             </div>
             <div id="bib-tactile" class="bibtex-box">

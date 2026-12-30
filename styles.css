@@ -172,6 +172,14 @@ a:hover {
   letter-spacing: -0.025em;
 }
 
+.name-ko {
+  font-family: "Inter", "Noto Sans KR", sans-serif;
+  font-size: 0.52em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
 .hero-sub {
   margin: 0 0 18px;
   font-size: 1.02rem;
@@ -429,6 +437,11 @@ section h2 {
   padding: 18px;
   box-shadow: var(--shadow);
   align-items: start;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.pub-card:hover {
+  border-color: color-mix(in srgb, var(--navy) 38%, var(--border));
 }
 
 .pub-card.hidden {
@@ -467,8 +480,38 @@ section h2 {
   color: #0b3d91;
 }
 
+.pub-thumb-svg.thumb-agents {
+  background: linear-gradient(145deg, #eef7f4 0%, #def2eb 100%);
+  color: #065f46;
+}
+
+.pub-thumb-svg.thumb-rl {
+  background: linear-gradient(145deg, #fff4ed 0%, #ffe6d5 100%);
+  color: #9a3412;
+}
+
+.pub-thumb-svg.thumb-robotics {
+  background: linear-gradient(145deg, #eef2ff 0%, #e0e7ff 100%);
+  color: #1e3a8a;
+}
+
 [data-theme="dark"] .pub-thumb-svg {
   background: linear-gradient(145deg, #16233a 0%, #1d2d4a 100%);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .pub-thumb-svg.thumb-agents {
+  background: linear-gradient(145deg, #112a24 0%, #173a32 100%);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .pub-thumb-svg.thumb-rl {
+  background: linear-gradient(145deg, #2d1b14 0%, #3d2419 100%);
+  color: #fdba74;
+}
+
+[data-theme="dark"] .pub-thumb-svg.thumb-robotics {
+  background: linear-gradient(145deg, #17213a 0%, #202f52 100%);
   color: #93c5fd;
 }
 
