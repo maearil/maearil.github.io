@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demonstration Resampling for VLA Models — Gyungbo Kim</title>
+  <meta name="description" content="M.S. Thesis Project Page: Demonstration Resampling for Vision-Language-Action Models (Pre-Close Sampling &amp; Failure Replay) by Gyungbo Kim, GIST CILab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">← Gyungbo <span>Kim</span></a>
+      <nav class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#scope">Spatial Scope</a>
+        <a href="#citation">Citation</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="project-hero">
+      <span class="badge badge-navy">M.S. Thesis · GIST College of AI · Defended Dec. 16, 2026</span>
+      <h1>Demonstration Resampling for Vision-Language-Action Models: Learning New Instructions in Familiar Scenes</h1>
+      <p style="font-size: 1rem; margin: 10px 0 4px;">
+        <strong><a href="../index.html">Gyungbo Kim</a></strong> &nbsp;·&nbsp; Advisor: <strong>Prof. Kyung-Joong Kim</strong>
+      </p>
+      <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 22px;">
+        Cognition &amp; Intelligence Lab (CILab), Department of AI, Gwangju Institute of Science and Technology (GIST)
+      </p>
+      <div class="cta-row" style="justify-content: center;">
+        <a class="btn btn-primary" href="../index.html">👤 Author Homepage</a>
+        <a class="btn" href="../assets/cv/Gyungbo_Kim_CV_EN.pdf" target="_blank" rel="noopener">📄 Author CV</a>
+        <a class="btn" href="#citation">📌 BibTeX</a>
+      </div>
+    </div>
+
+    <div class="tldr-box">
+      <strong>TL;DR:</strong> When a fine-tuned VLA policy receives a changed instruction in a familiar scene, object-change trajectories diverge <strong>before the first gripper close</strong>—where standard Uniform sampling draws only 20–36% of action-chunk starts. With <strong>zero synthetic data, zero loss changes, zero rollouts, and zero inference overhead</strong>, standalone <strong>Pre-Close Sampling</strong> lifts LangGap-45 completion from <strong>49.0% → 75.3%</strong> (<strong>83.3%</strong> combined with Failure Replay), scales across 56 tasks and 4 VLA architectures (π<sub>0.5</sub>, π<sub>0</sub>, SmolVLA, OpenVLA-OFT), and preserves original-task retention within 1.2%p.
+    </div>
+
+    <div class="figure-block">
+      <img src="../assets/figures/teaser_fig1.png" alt="Figure 1.1: Habitual execution and factorized demonstration resampling on LangGap-45" />
+      <p class="figure-caption">
+        <strong>Figure 1.</strong> (a) Habitual execution in a familiar tabletop scene: under Uniform fine-tuning, the policy ignores the requested ramekin and grasps the prior black bowl. (b) Pre-Close Sampling shifts half of object-change chunk starts before the first commanded gripper close <em>c<sub>τ</sub></em>. (c) Full-budget target completion on LangGap-45 (π<sub>0.5</sub>, 43,000 updates, 3 seeds).
+      </p>
+    </div>
+
+    <section id="abstract">
+      <div class="section-head">
+        <h2>Abstract</h2>
+      </div>
+      <p style="color: var(--ink-soft);">
+        Vision-language-action (VLA) policies fine-tuned on demonstrations often fail when given a changed instruction in a familiar scene, completing a previously learned placement instead. This work studies how far such habitual failures can be reduced simply by changing how a fixed demonstration pool is sampled during fine-tuning—with no additional demonstrations, auxiliary inputs, loss terms, or inference-time cost. Factorizing training samples over tasks and action-chunk start steps, we propose two orthogonal rules: <strong>Failure Replay</strong>, which upweights tasks that fail periodic interim rollouts, and <strong>Pre-Close Sampling</strong>, which concentrates chunk start steps before the first commanded gripper close on object-change tasks without any rollouts. Evaluated with π<sub>0.5</sub> on LangGap-45 across three full-budget seeds, mean target completion rises from 49.0% under Uniform sampling to 69.7% under Failure Replay, 75.3% under standalone Pre-Close Sampling (preserving Original-40 accuracy within 1.2 percentage points), and 83.3% when combining both rules without manual task-type labels, whereas mirrored Post-Close drops to 37.3%. Pre-Close Sampling also scales to 56 tasks (+19.6%p on 13 object-change instructions), improves zero-shot transfer on LIBERO-CF Spatial by +17.9%p, consistently increases requested-object first grasps across π<sub>0</sub>, SmolVLA, and OpenVLA-OFT, and reveals the spatial boundary of pure resampling under paired object-layout interventions.
+      </p>
+    </section>
+
+    <section id="method">
+      <div class="section-head">
+        <h2>Method: Factorized Demonstration Resampling</h2>
+      </div>
+      <p style="color: var(--ink-soft);">
+        Keeping the demonstration pool (1,993 trajectories), LM+Action LoRA modules, 50-step flow-matching loss, and update budget completely fixed, we factorize training draws <em>p(j, τ, t) = p(j) · p(τ | j) · p(t | τ)</em> into a <strong>task factor</strong> (Failure Replay) and a <strong>chunk start-step factor</strong> (Pre-Close Sampling).
+      </p>
+      <div class="figure-block">
+        <img src="../assets/figures/method_overview.png" alt="Factorized demonstration resampling overview" />
+        <p class="figure-caption"><strong>Overview:</strong> Modifying only how training chunks are drawn requires no synthetic data, no auxiliary 3D or phase heads, and zero extra inference-time compute.</p>
+      </div>
+      <div class="figure-block">
+        <img src="../assets/figures/method_rules.png" alt="Failure Replay and Pre-Close Sampling distributions" />
+        <p class="figure-caption"><strong>Task &amp; Step Rules:</strong> (a) Failure Replay upweights flagged tasks (capped at 4× uniform share). (b) Pre-Close Sampling draws λ = 1/2 of starts from before the first recorded gripper-close command (raising pre-close coverage from 20–36% to 60–68% offline).</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="section-head">
+        <h2>Key Experimental Results</h2>
+      </div>
+
+      <h3>1. Behavioral Evidence: First-Close Grasp Locations</h3>
+      <div class="figure-block">
+        <img src="../assets/figures/heatmap_preclose.png" alt="First-close grasp heatmaps comparing Before Teaching, Uniform, Pre-Close, and Post-Close" />
+        <p class="figure-caption">
+          <strong>Projected first-close locations on "Pick up the ramekin and place it on the plate" (π<sub>0.5</sub>, 20 initial states):</strong> Uniform grasps the ramekin in only 5/20 trials (14 prior bowl). <strong>Pre-Close shifts first grasps directly onto the ramekin in 17/20 trials</strong>, while mirrored Post-Close reverts completely to 0/20 ramekin and 19 prior-bowl grasps.
+        </p>
+      </div>
+
+      <h3>2. Full-Budget Comparison on LangGap-45 (π<sub>0.5</sub>, 43k updates, 3 seeds)</h3>
+      <div class="figure-block">
+        <img src="../assets/figures/results_langgap45.png" alt="Main results bar chart on LangGap-45" />
+      </div>
+
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Sampling Rule (3 seeds, mean ± SD)</th>
+            <th>Interim Rollouts</th>
+            <th>Target 5 (/100)</th>
+            <th>Object-Change (/60)</th>
+            <th>Dest.-Change (/40)</th>
+            <th>Original-40 Retention (/800)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Uniform (LM+Action LoRA baseline)</td>
+            <td>0</td>
+            <td>49.0 ± 1.0%</td>
+            <td>17.0 ± 2.0</td>
+            <td>32.0 ± 1.7</td>
+            <td>736.7</td>
+          </tr>
+          <tr>
+            <td>Post-Close (mirrored control)</td>
+            <td>0</td>
+            <td>37.3 ± 0.6%</td>
+            <td>3.7 ± 0.6</td>
+            <td>33.7 ± 0.6</td>
+            <td>735.7</td>
+          </tr>
+          <tr>
+            <td>Failure Replay</td>
+            <td>960</td>
+            <td>69.7 ± 3.1%</td>
+            <td>35.7 ± 2.1</td>
+            <td>34.0 ± 1.7</td>
+            <td>—</td>
+          </tr>
+          <tr class="ours">
+            <td>Pre-Close Sampling (ours, standalone)</td>
+            <td>0</td>
+            <td>75.3 ± 3.8% (+26.3%p)</td>
+            <td>41.3 ± 4.0</td>
+            <td>34.0 ± 1.0</td>
+            <td>735.3 (intact)</td>
+          </tr>
+          <tr class="ours">
+            <td>Failure Replay + Pre-Close (combined)</td>
+            <td>960</td>
+            <td>83.3 ± 5.0% (+34.3%p)</td>
+            <td>51.3 ± 3.1</td>
+            <td>32.0 ± 2.0</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3. Cross-Architecture Generalization (450M – 7B VLA Models)</h3>
+      <div class="figure-block">
+        <img src="../assets/figures/results_4vla.png" alt="Evaluation across four VLA architectures: pi0.5, pi0, SmolVLA, OpenVLA-OFT" />
+        <p class="figure-caption">
+          <strong>Consistent ordering (Post-Close &lt; Uniform &lt; Pre-Close) across all four VLA models</strong> spanning both flow-matching and parallel-decoding L1 action heads—including OpenVLA-OFT (77.0% → 91.5% target completion). Pre-Close also scales to 56 tasks (53.8% → 73.5% on 13 object-change instructions) and lifts zero-shot LIBERO-CF Spatial transfer by +17.9%p.
+        </p>
+      </div>
+    </section>
+
+    <section id="scope">
+      <div class="section-head">
+        <h2>Spatial Scope: Where Pure Resampling Stops</h2>
+      </div>
+      <p style="color: var(--ink-soft);">
+        Using five paired object-layout interventions across 15 matched initial states, we separate target relocation from displacing the prior black bowl onto the demonstrated approach path. Gains hold when the ramekin relocates near the path (0 → 5 and 7 / 15), but vanish (≤ 2 / 15) whenever the prior bowl moves onto the approach path. Removing the competing black bowls restores ramekin-first grasps from <strong>0–2/15 up to 11–14/15</strong>—establishing that pure resampling resolves ambiguity along demonstrated corridors rather than creating layout-invariant grounding.
+      </p>
+      <div class="figure-block">
+        <img src="../assets/figures/spatial_scope.png" alt="Paired object layout interventions showing spatial scope of pure resampling" />
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="section-head">
+        <h2>BibTeX</h2>
+      </div>
+      <div class="bibtex-box open">
+        <button class="copy-bib" type="button">Copy</button>
+        <pre>@mastersthesis{kim2027resampling,
+  title  = {Demonstration Resampling for Vision-Language-Action Models: Learning New Instructions in Familiar Scenes},
+  author = {Kim, Gyungbo},
+  school = {Gwangju Institute of Science and Technology (GIST)},
+  year   = {2027}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Gyungbo Kim · Cognition &amp; Intelligence Lab (CILab), GIST</span>
+      <span><a href="../index.html">← Back to Homepage</a></span>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>
