@@ -791,7 +791,8 @@ footer {
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .pub-card { grid-template-columns: 1fr; }
   .card-grid-3, .card-grid-2 { grid-template-columns: 1fr; }
-  .news-item { grid-template-columns: 78px 1fr; }
-  .news-item .badge { grid-column: 2; justify-self: start; }
+  .news-item { grid-template-columns: auto 1fr; row-gap: 6px; }
+  .news-item .badge { justify-self: start; }
+  .news-item > span:last-child { grid-column: 1 / -1; }
   .nav-links { gap: 12px; font-size: 0.82rem; }
 }
